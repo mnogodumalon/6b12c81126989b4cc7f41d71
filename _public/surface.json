@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "repertoire-abstimmung",
+      "component": "designed/RepertoireAbstimmung",
+      "title": "Repertoire abstimmung",
+      "endpoints": [
+        {
+          "entity": "stueckliste",
+          "op": "list",
+          "fields": [
+            "titel",
+            "komponist",
+            "epoche",
+            "schwierigkeit"
+          ]
+        },
+        {
+          "entity": "antworten",
+          "op": "list",
+          "fields": [
+            "stueck",
+            "antwort"
+          ],
+          "scope": "r.v_antwort == 'ja'",
+          "scope_description": "Deine Antwort ist „Ja“"
+        },
+        {
+          "entity": "teilnahme",
+          "op": "create",
+          "fields": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ]
+        },
+        {
+          "entity": "antworten",
+          "op": "create",
+          "fields": [
+            "person",
+            "stueck",
+            "antwort"
+          ]
+        }
+      ]
+    }
+  ]
+}
