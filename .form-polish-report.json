@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "Stückliste": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Pure master data with text and select fields only, so there is no numeric chain for formulas and no obvious default."
+    },
+    "Teilnahme": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da die Teilnahme nur Name und Stimmlage enthält und keine numerischen Felder oder Datumspaare vorhanden sind."
+    },
+    "Antworten": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur Verknüpfungen und eine Auswahl ohne numerische Felder gibt, und kein Standardwert, da die Antwort bewusst gewählt werden soll."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pages": {
+    "en": {
+      "Alle Stücke haben genug Antworten.": "All pieces have enough responses.",
+      "Ergebnisse je Stück": "Results by piece",
+      "Ja": "Yes",
+      "Lege die ersten Kandidatenstücke an, dann erscheinen sie automatisch auf der Abstimmungsseite.": "Add the first candidate pieces and they will appear on the voting page automatically.",
+      "Link zur Abstimmung": "Voting link",
+      "Nein": "No",
+      "Noch hat niemand abgestimmt — teile den Link mit dem Chor.": "No one has voted yet — share the link with the choir.",
+      "Noch hat niemand „Ja“ gesagt — teile den Abstimmungslink mit dem Chor.": "No one has said \"Yes\" yet — share the voting link with the choir.",
+      "Noch keine Stücke in der Liste.": "No pieces in the list yet.",
+      "Noch wenige Antworten: {0}": "Still few responses: {0}",
+      "QR-Code zur Abstimmung": "Voting QR code",
+      "Stimmlage": "Voice part",
+      "Stück hinzufügen": "Add piece",
+      "Stücke mit wenigen Antworten": "Pieces with few responses",
+      "Teilnehmende": "Participants",
+      "Teilnehmende je Stimmlage": "Participants by voice part",
+      "Vorne liegt „{0}“ von {1} mit {2} Ja-Stimmen.": "Leading: \"{0}\" by {1} with {2} yes votes.",
+      "Wenige Antworten": "Few responses",
+      "Wenn nötig": "If needed",
+      "Zuletzt abgestimmt": "Last voted",
+      "wenige Antworten": "few responses",
+      "{0} Ja": "{0} yes",
+      "{0} Nein": "{0} no",
+      "{0} Wenn nötig": "{0} if needed"
+    }
+  },
+  "v": 1
+}

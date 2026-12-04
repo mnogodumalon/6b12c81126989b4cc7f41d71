@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Kammerchor bekommt eine öffentliche Abstimmungsseite für das Repertoire der nächsten Saison. Alle Sängerinnen und Sänger öffnen denselben Link, tragen Vor- und Nachname sowie ihre Stimmlage (Sopran, Alt, Tenor, Bass) ein und antworten für jedes Stück mit „Ja“, „Nein“ oder „Wenn nötig“. Die Seite zeigt je Stück, wie viele „Ja“ gesagt haben, aber nicht wer. Die Stückliste mit Titel, Komponist, Epoche und Schwierigkeit pflegt der Chor selbst; die Seite zeigt immer den aktuellen Stand der Tabelle. Alle Beschriftungen auf der Seite sind deutsch.",
+    "outside_users": [
+      {
+        "who": "Sänger des Kammerchors",
+        "does": "tragen Namen und Stimmlage ein und antworten je Stück mit Ja, Nein oder Wenn nötig"
+      }
+    ],
+    "roles": [
+      "Chorleitung / Vorstand pflegt Stückliste und wertet aus",
+      "Sänger stimmen ab"
+    ],
+    "main_tasks": [
+      "Kandidatenstücke pflegen",
+      "Abstimmung durch Sänger über die öffentliche Seite",
+      "Ergebnisse je Stück auswerten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Chorleitung / Vorstand",
+        "role": "administrator",
+        "apps": [
+          "stueckliste",
+          "teilnahme",
+          "antworten"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "repertoire-abstimmung",
+      "purpose": "Alle Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück der aktuellen Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück die Anzahl der Ja-Antworten, aber nie, wer geantwortet hat. Alle Beschriftungen sind deutsch.",
+      "designed": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "stueckliste",
+          "columns": [
+            "titel",
+            "komponist",
+            "epoche",
+            "schwierigkeit"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "antworten",
+          "columns": [
+            "stueck",
+            "antwort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "antwort",
+                "op": "eq",
+                "value": "ja"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "teilnahme",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "stimmlage": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        },
+        {
+          "entity": "antworten",
+          "fields": {
+            "person": "picked",
+            "stueck": "picked",
+            "antwort": "user"
+          },
+          "fixed": {},
+          "multiple": true,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": {
+        "voter": {
+          "entity": "teilnahme",
+          "ref": "person",
+          "fields": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ],
+          "names": [
+            "vorname",
+            "nachname"
+          ],
+          "required": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ],
+          "deviceField": null,
+          "keyField": null
+        },
+        "option": {
+          "entity": "stueckliste",
+          "parentRef": null,
+          "start": null,
+          "end": null
+        },
+        "answer": {
+          "entity": "antworten",
+          "optionRef": "stueck",
+          "parentRef": null,
+          "choice": "antwort",
+          "names": [],
+          "fields": [],
+          "deviceField": null,
+          "keyField": null,
+          "listed": true
+        },
+        "yes": "ja",
+        "maybe": "wenn_noetig",
+        "parent": null
+      },
+      "entry": null,
+      "brief": "# Public page `repertoire-abstimmung`\nAlle Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück der aktuellen Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück die Anzahl der Ja-Antworten, aber nie, wer geantwortet hat. Alle Beschriftungen sind deutsch.\n\n## Your hook — import it, never rebuild what it owns\n`import { useRepertoireAbstimmungPage } from '@/lib/journey/pages/RepertoireAbstimmung';` — loading through the page's door, the forms, the choices, the links between the records of one send, the key and the device code, computed values, the draft, the send and the sent state are GENERATED from this plan. Write ONLY the surface from the blocks (`PublicShell`, one card or `IntentWizardShell` + `WizardStep` + `StepNav`, `Bound`, `ChoiceGroup`, `ChoiceChecks`, `ListEntries`, `SummaryStep`, `SuccessStep`) and the words. Write NO surface fragment: the declaration comes from the plan.\n- `const page = useRepertoireAbstimmungPage({ check });` — `page.state`: loading · unavailable · missing-link · open · sent\n- `teilnahme` — `page.forms.teilnahme`: `<Bound form={…} name=\"…\" />` for `vorname`, `nachname`, `stimmlage`\n- `antworten` — `page.items.form` (several per send: `page.items.add()`, `page.items.entries`, `page.items.remove(id)`): `<Bound form={…} name=\"…\" />` for `antwort`\n  - `stueck`: a choice of `stueckliste` — `<ChoiceGroup {...page.pick('antworten', 'stueck')!} />`\n- shows `stueckliste` (`page.lists.stueckliste.records`, columns `titel`, `komponist`, `epoche`, `schwierigkeit`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- shows `antworten` (`page.lists.antworten.records`, columns `stueck`, `antwort`) — read values with `fieldText(r, key)` from '@/lib/journey'\n- send: `await page.send()` (false = a field is missing, its error stands at the field); after it `page.state === 'sent'`, `page.sent.sent` holds the answers as sent, `page.another()` starts again\n- THE PAGE'S OWN CHECKS — pass `check` (fresh reads before every send; return the sentence that refuses, or null): unique `antwort-einmal-je-stueck` „Für dieses Stück wurde schon eine Antwort abgegeben.“\n- Never call useStepForm, useJourneySubmit, useLiveList, useRecordSearch, createPublicPort, usePublicPage, never import '@/lib/publicClient', never fetch — check-public refuses them next to the hook.\n"
+    }
+  ],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Stückliste selbst pflegen (Titel, Komponist, Epoche, Schwierigkeit)",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Ergebnisse je Stück auswerten, auch nach Person oder Antwort",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Anzahl Ja, Nein und Wenn nötig je Stück",
+      "Anzahl Teilnehmer je Stimmlage",
+      "Stücke, die noch wenige Antworten haben"
+    ],
+    "hints": [
+      "Die Stückliste ist die Grundlage der Abstimmung: neue Stücke erscheinen automatisch auf der Seite",
+      "Die Seite zeigt nur die Anzahl Ja je Stück, nie die Namen"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}
